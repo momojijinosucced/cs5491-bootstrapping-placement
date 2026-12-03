@@ -5,6 +5,8 @@ Usage:
     python main.py benchmark --output-dir results
     python main.py bnb --block both --levels 0-14 --time-budget 60
     python main.py figures --cases MLP:6 MLP:14 Attention:6 Attention:7
+    python main.py report-analysis --results results --output results/report_analysis.json
+    python main.py report-figures --results results --out results/figures
     python main.py report-milestone --out CS5491_Project_Milestone.pdf
     python main.py report-final --out CS5491_Project_Final.pdf
 
@@ -25,16 +27,20 @@ COMMANDS = {
     "benchmark": "milestone benchmark: tables, figures, and placements",
     "bnb": "branch-and-bound runs under published time/node budgets",
     "figures": "annotated placement diagrams for selected result rows",
+    "report-analysis": "re-score stored placements and derive final-report case studies",
+    "report-figures": "generate the three numbered final-report figures",
     "report-milestone": "rebuild the two-page milestone report PDF",
-    "report-final": "rebuild the four-page final report PDF",
+    "report-final": "export the final Word report to PDF",
 }
 
 MODULES = {
     "benchmark": "src.benchmark",
     "bnb": "src.run_bnb",
     "figures": "src.make_figures",
+    "report-analysis": "src.report_analysis",
+    "report-figures": "src.report_figures",
     "report-milestone": "src.build_report",
-    "report-final": "src.build_final_report",
+    "report-final": "src.export_final_report",
 }
 
 

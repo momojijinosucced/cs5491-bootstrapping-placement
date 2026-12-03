@@ -1,4 +1,6 @@
-"""Build the four-page final report from the branch-and-bound experiment outputs.
+"""Build the historical four-page report published under the original 'final' tag.
+
+The current report is exported from its reviewed Word source by src.export_final_report.
 
 The report body (sections 1-5, tables, figure) is typeset in the course format --
 Times New Roman 12 pt, A4, 2.5 cm margins, single spacing -- and kept within four

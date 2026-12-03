@@ -1,0 +1,1698 @@
+{
+  "validated_cases": 30,
+  "latency_unit": "ms (course estimate)",
+  "mlp": {
+    "placements_by_level": {
+      "6": {
+        "official": {
+          "b1_ciphertexts": 5,
+          "b2_pairs": 4,
+          "depth": 26,
+          "budget": 128,
+          "utilization": 0.203125,
+          "bootstrap_ms": 10373.27,
+          "original_operator_ms": 17757.3797,
+          "total_ms": 28130.6497
+        },
+        "found": {
+          "b1_ciphertexts": 4,
+          "b2_pairs": 4,
+          "depth": 26,
+          "budget": 114,
+          "utilization": 0.22807018,
+          "bootstrap_ms": 9333.12,
+          "original_operator_ms": 16737.8587,
+          "total_ms": 26070.9787
+        },
+        "insertions": [
+          {
+            "node": "__placement_1",
+            "operator": "Bootstrap1",
+            "level_in": 6,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_2",
+            "operator": "Bootstrap2",
+            "level_in": 0,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_3",
+            "operator": "Modswitch",
+            "level_in": 12,
+            "level_out": 11
+          },
+          {
+            "node": "__placement_4",
+            "operator": "Modswitch",
+            "level_in": 9,
+            "level_out": 2
+          }
+        ],
+        "edges": [
+          {
+            "source": "X_in_mlp",
+            "target": "Conj_X_mlp",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "X_in_mlp",
+            "target": "Add_res_mlp",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "Conj_X_mlp",
+            "target": "__placement_1",
+            "ciphertexts": 4,
+            "level": 6
+          },
+          {
+            "source": "__placement_1",
+            "target": "Mul_mask_mlp",
+            "ciphertexts": 4,
+            "level": 14
+          },
+          {
+            "source": "Mul_mask_mlp",
+            "target": "PCMM3_mlp",
+            "ciphertexts": 64,
+            "level": 13
+          },
+          {
+            "source": "PCMM3_mlp",
+            "target": "Mul_affine_mlp",
+            "ciphertexts": 16,
+            "level": 11
+          },
+          {
+            "source": "Mul_affine_mlp",
+            "target": "GELU_mlp",
+            "ciphertexts": 16,
+            "level": 10
+          },
+          {
+            "source": "GELU_mlp",
+            "target": "PCMM4_mlp",
+            "ciphertexts": 16,
+            "level": 2
+          },
+          {
+            "source": "PCMM4_mlp",
+            "target": "Add_res_mlp",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "Add_res_mlp",
+            "target": "__placement_2",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "__placement_2",
+            "target": "x_mask2_mlp",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "x_mask2_mlp",
+            "target": "sum_mu_mlp",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "x_mask2_mlp",
+            "target": "add_z_mlp",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "sum_mu_mlp",
+            "target": "__placement_3",
+            "ciphertexts": 1,
+            "level": 12
+          },
+          {
+            "source": "__placement_3",
+            "target": "mask_mu_mlp",
+            "ciphertexts": 1,
+            "level": 11
+          },
+          {
+            "source": "mask_mu_mlp",
+            "target": "div_768_mlp",
+            "ciphertexts": 1,
+            "level": 10
+          },
+          {
+            "source": "div_768_mlp",
+            "target": "add_z_mlp",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "add_z_mlp",
+            "target": "mul_z_sq_mlp",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "add_z_mlp",
+            "target": "__placement_4",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "__placement_4",
+            "target": "mul_z_gamma_mlp",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "mul_z_sq_mlp",
+            "target": "sum_y_mlp",
+            "ciphertexts": 8,
+            "level": 8
+          },
+          {
+            "source": "mul_z_gamma_mlp",
+            "target": "mul_X_out_mlp",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "sum_y_mlp",
+            "target": "mul_var_mlp",
+            "ciphertexts": 1,
+            "level": 8
+          },
+          {
+            "source": "mul_var_mlp",
+            "target": "invsqrt_var_mlp",
+            "ciphertexts": 1,
+            "level": 7
+          },
+          {
+            "source": "invsqrt_var_mlp",
+            "target": "mask_lam_mlp",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "mask_lam_mlp",
+            "target": "mul_X_out_mlp",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "mul_X_out_mlp",
+            "target": "X_out_mlp",
+            "ciphertexts": 8,
+            "level": 0
+          }
+        ]
+      },
+      "14": {
+        "official": {
+          "b1_ciphertexts": 5,
+          "b2_pairs": 4,
+          "depth": 26,
+          "budget": 136,
+          "utilization": 0.19117647,
+          "bootstrap_ms": 10373.27,
+          "original_operator_ms": 17758.6597,
+          "total_ms": 28131.9297
+        },
+        "found": {
+          "b1_ciphertexts": 0,
+          "b2_pairs": 4,
+          "depth": 26,
+          "budget": 66,
+          "utilization": 0.39393939,
+          "bootstrap_ms": 5172.52,
+          "original_operator_ms": 16739.1387,
+          "total_ms": 21911.6587
+        },
+        "insertions": [
+          {
+            "node": "__placement_1",
+            "operator": "Bootstrap2",
+            "level_in": 0,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_2",
+            "operator": "Modswitch",
+            "level_in": 12,
+            "level_out": 11
+          },
+          {
+            "node": "__placement_3",
+            "operator": "Modswitch",
+            "level_in": 9,
+            "level_out": 2
+          }
+        ],
+        "edges": [
+          {
+            "source": "X_in_mlp",
+            "target": "Conj_X_mlp",
+            "ciphertexts": 8,
+            "level": 14
+          },
+          {
+            "source": "X_in_mlp",
+            "target": "Add_res_mlp",
+            "ciphertexts": 8,
+            "level": 14
+          },
+          {
+            "source": "Conj_X_mlp",
+            "target": "Mul_mask_mlp",
+            "ciphertexts": 4,
+            "level": 14
+          },
+          {
+            "source": "Mul_mask_mlp",
+            "target": "PCMM3_mlp",
+            "ciphertexts": 64,
+            "level": 13
+          },
+          {
+            "source": "PCMM3_mlp",
+            "target": "Mul_affine_mlp",
+            "ciphertexts": 16,
+            "level": 11
+          },
+          {
+            "source": "Mul_affine_mlp",
+            "target": "GELU_mlp",
+            "ciphertexts": 16,
+            "level": 10
+          },
+          {
+            "source": "GELU_mlp",
+            "target": "PCMM4_mlp",
+            "ciphertexts": 16,
+            "level": 2
+          },
+          {
+            "source": "PCMM4_mlp",
+            "target": "Add_res_mlp",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "Add_res_mlp",
+            "target": "__placement_1",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "__placement_1",
+            "target": "x_mask2_mlp",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "x_mask2_mlp",
+            "target": "sum_mu_mlp",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "x_mask2_mlp",
+            "target": "add_z_mlp",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "sum_mu_mlp",
+            "target": "__placement_2",
+            "ciphertexts": 1,
+            "level": 12
+          },
+          {
+            "source": "__placement_2",
+            "target": "mask_mu_mlp",
+            "ciphertexts": 1,
+            "level": 11
+          },
+          {
+            "source": "mask_mu_mlp",
+            "target": "div_768_mlp",
+            "ciphertexts": 1,
+            "level": 10
+          },
+          {
+            "source": "div_768_mlp",
+            "target": "add_z_mlp",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "add_z_mlp",
+            "target": "mul_z_sq_mlp",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "add_z_mlp",
+            "target": "__placement_3",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "__placement_3",
+            "target": "mul_z_gamma_mlp",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "mul_z_sq_mlp",
+            "target": "sum_y_mlp",
+            "ciphertexts": 8,
+            "level": 8
+          },
+          {
+            "source": "mul_z_gamma_mlp",
+            "target": "mul_X_out_mlp",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "sum_y_mlp",
+            "target": "mul_var_mlp",
+            "ciphertexts": 1,
+            "level": 8
+          },
+          {
+            "source": "mul_var_mlp",
+            "target": "invsqrt_var_mlp",
+            "ciphertexts": 1,
+            "level": 7
+          },
+          {
+            "source": "invsqrt_var_mlp",
+            "target": "mask_lam_mlp",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "mask_lam_mlp",
+            "target": "mul_X_out_mlp",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "mul_X_out_mlp",
+            "target": "X_out_mlp",
+            "ciphertexts": 8,
+            "level": 0
+          }
+        ]
+      }
+    },
+    "level14_placement_at_13": {
+      "feasible": false,
+      "legality_check": "PCMM4_mlp (PCMM4) cannot run at input level 1"
+    },
+    "original_operators": {
+      "X_in_mlp": "Identity",
+      "Conj_X_mlp": "Conjugate",
+      "Mul_mask_mlp": "Mul",
+      "PCMM3_mlp": "PCMM3",
+      "Mul_affine_mlp": "Mul",
+      "GELU_mlp": "PolyEval4",
+      "PCMM4_mlp": "PCMM4",
+      "Add_res_mlp": "Add",
+      "x_mask2_mlp": "Mul",
+      "sum_mu_mlp": "Sum",
+      "mask_mu_mlp": "Mul",
+      "div_768_mlp": "Mul",
+      "add_z_mlp": "Add",
+      "mul_z_sq_mlp": "Mul",
+      "sum_y_mlp": "Sum",
+      "mul_var_mlp": "Mul",
+      "invsqrt_var_mlp": "PolyEval2",
+      "mask_lam_mlp": "Mul",
+      "mul_z_gamma_mlp": "Mul",
+      "mul_X_out_mlp": "Mul",
+      "X_out_mlp": "Identity"
+    },
+    "front_segment_level_costs": {
+      "Mul_mask_mlp": 1,
+      "PCMM3_mlp": 2,
+      "Mul_affine_mlp": 1,
+      "GELU_mlp": 8,
+      "PCMM4_mlp": 2
+    },
+    "front_segment_total_level_cost": 14
+  },
+  "attention": {
+    "placements_by_level": {
+      "6": {
+        "official": {
+          "b1_ciphertexts": 9,
+          "b2_pairs": 8,
+          "depth": 62,
+          "budget": 236,
+          "utilization": 0.26271186,
+          "bootstrap_ms": 19706.39,
+          "original_operator_ms": 33851.7818,
+          "total_ms": 53558.1718
+        },
+        "found": {
+          "b1_ciphertexts": 4,
+          "b2_pairs": 12,
+          "depth": 62,
+          "budget": 218,
+          "utilization": 0.28440367,
+          "bootstrap_ms": 19678.16,
+          "original_operator_ms": 31964.4145,
+          "total_ms": 51642.5745
+        },
+        "official_minus_found": {
+          "bootstrap_ms": 28.23,
+          "original_operator_ms": 1887.3673,
+          "total_ms": 1915.5973
+        }
+      },
+      "7": {
+        "official": {
+          "b1_ciphertexts": 9,
+          "b2_pairs": 8,
+          "depth": 62,
+          "budget": 237,
+          "utilization": 0.26160338,
+          "bootstrap_ms": 19706.39,
+          "original_operator_ms": 33851.7818,
+          "total_ms": 53558.1718
+        },
+        "found": {
+          "b1_ciphertexts": 7,
+          "b2_pairs": 8,
+          "depth": 62,
+          "budget": 209,
+          "utilization": 0.29665072,
+          "bootstrap_ms": 17626.09,
+          "original_operator_ms": 34084.4465,
+          "total_ms": 51710.5365
+        },
+        "official_minus_found": {
+          "bootstrap_ms": 2080.3,
+          "original_operator_ms": -232.6647,
+          "total_ms": 1847.6353
+        },
+        "insertions": [
+          {
+            "node": "__placement_1",
+            "operator": "Bootstrap2",
+            "level_in": 0,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_2",
+            "operator": "Bootstrap1",
+            "level_in": 4,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_3",
+            "operator": "Bootstrap1",
+            "level_in": 2,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_4",
+            "operator": "Bootstrap1",
+            "level_in": 0,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_5",
+            "operator": "Bootstrap1",
+            "level_in": 0,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_6",
+            "operator": "Bootstrap2",
+            "level_in": 0,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_7",
+            "operator": "Modswitch",
+            "level_in": 10,
+            "level_out": 9
+          },
+          {
+            "node": "__placement_8",
+            "operator": "Modswitch",
+            "level_in": 9,
+            "level_out": 2
+          }
+        ],
+        "edges": [
+          {
+            "source": "X_in_attn",
+            "target": "Conj_back_X_attn",
+            "ciphertexts": 4,
+            "level": 7
+          },
+          {
+            "source": "X_in_attn",
+            "target": "V_Wv_attn",
+            "ciphertexts": 4,
+            "level": 7
+          },
+          {
+            "source": "X_in_attn",
+            "target": "Q_Wq_attn",
+            "ciphertexts": 4,
+            "level": 7
+          },
+          {
+            "source": "X_in_attn",
+            "target": "K_Wk_attn",
+            "ciphertexts": 4,
+            "level": 7
+          },
+          {
+            "source": "Conj_back_X_attn",
+            "target": "X_div2_attn",
+            "ciphertexts": 8,
+            "level": 7
+          },
+          {
+            "source": "V_Wv_attn",
+            "target": "Conj_V_attn",
+            "ciphertexts": 4,
+            "level": 5
+          },
+          {
+            "source": "Q_Wq_attn",
+            "target": "QK_mul_attn",
+            "ciphertexts": 4,
+            "level": 5
+          },
+          {
+            "source": "K_Wk_attn",
+            "target": "QK_mul_attn",
+            "ciphertexts": 4,
+            "level": 5
+          },
+          {
+            "source": "X_div2_attn",
+            "target": "add_out_attn",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "Conj_V_attn",
+            "target": "SV_mul_attn",
+            "ciphertexts": 2,
+            "level": 5
+          },
+          {
+            "source": "QK_mul_attn",
+            "target": "qk_div2_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "qk_div2_attn",
+            "target": "__placement_1",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "__placement_1",
+            "target": "qk_affine_attn",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "qk_affine_attn",
+            "target": "exp_y_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "exp_y_attn",
+            "target": "mask_y_attn",
+            "ciphertexts": 8,
+            "level": 7
+          },
+          {
+            "source": "mask_y_attn",
+            "target": "iter1_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "mask_y_attn",
+            "target": "iter1_ylam_attn",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "iter1_y_sq_attn",
+            "target": "iter1_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 5
+          },
+          {
+            "source": "iter1_sum_s_attn",
+            "target": "iter1_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 5
+          },
+          {
+            "source": "iter1_affine_s_attn",
+            "target": "__placement_2",
+            "ciphertexts": 1,
+            "level": 4
+          },
+          {
+            "source": "__placement_2",
+            "target": "iter1_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter1_invsqrt_attn",
+            "target": "iter1_ylam_attn",
+            "ciphertexts": 1,
+            "level": 6
+          },
+          {
+            "source": "iter1_ylam_attn",
+            "target": "iter1_y_sq2_attn",
+            "ciphertexts": 8,
+            "level": 5
+          },
+          {
+            "source": "iter1_y_sq2_attn",
+            "target": "iter2_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 4
+          },
+          {
+            "source": "iter1_y_sq2_attn",
+            "target": "iter2_ylam_attn",
+            "ciphertexts": 8,
+            "level": 4
+          },
+          {
+            "source": "iter2_y_sq_attn",
+            "target": "iter2_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 3
+          },
+          {
+            "source": "iter2_sum_s_attn",
+            "target": "iter2_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 3
+          },
+          {
+            "source": "iter2_affine_s_attn",
+            "target": "__placement_3",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "__placement_3",
+            "target": "iter2_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter2_invsqrt_attn",
+            "target": "iter2_ylam_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "iter2_ylam_attn",
+            "target": "iter2_y_sq2_attn",
+            "ciphertexts": 8,
+            "level": 3
+          },
+          {
+            "source": "iter2_y_sq2_attn",
+            "target": "iter3_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "iter2_y_sq2_attn",
+            "target": "iter3_ylam_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "iter3_y_sq_attn",
+            "target": "iter3_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "iter3_sum_s_attn",
+            "target": "iter3_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "iter3_affine_s_attn",
+            "target": "__placement_4",
+            "ciphertexts": 1,
+            "level": 0
+          },
+          {
+            "source": "__placement_4",
+            "target": "iter3_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter3_invsqrt_attn",
+            "target": "iter3_ylam_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "iter3_ylam_attn",
+            "target": "iter3_S_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "iter3_S_attn",
+            "target": "conj_S_attn",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "conj_S_attn",
+            "target": "__placement_5",
+            "ciphertexts": 4,
+            "level": 0
+          },
+          {
+            "source": "__placement_5",
+            "target": "S_mask_attn",
+            "ciphertexts": 4,
+            "level": 14
+          },
+          {
+            "source": "S_mask_attn",
+            "target": "conj_back_S_attn",
+            "ciphertexts": 64,
+            "level": 13
+          },
+          {
+            "source": "conj_back_S_attn",
+            "target": "SV_mul_attn",
+            "ciphertexts": 128,
+            "level": 13
+          },
+          {
+            "source": "SV_mul_attn",
+            "target": "rotate_SV_attn",
+            "ciphertexts": 2,
+            "level": 3
+          },
+          {
+            "source": "rotate_SV_attn",
+            "target": "x_SV_Wo_attn",
+            "ciphertexts": 32,
+            "level": 3
+          },
+          {
+            "source": "x_SV_Wo_attn",
+            "target": "x_mask_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "x_mask_attn",
+            "target": "add_out_attn",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "add_out_attn",
+            "target": "__placement_6",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "__placement_6",
+            "target": "x_mask2_attn",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "x_mask2_attn",
+            "target": "sum_mu_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "x_mask2_attn",
+            "target": "add_z_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "sum_mu_attn",
+            "target": "mask_mu_attn",
+            "ciphertexts": 1,
+            "level": 12
+          },
+          {
+            "source": "mask_mu_attn",
+            "target": "div_768_attn",
+            "ciphertexts": 1,
+            "level": 11
+          },
+          {
+            "source": "div_768_attn",
+            "target": "__placement_7",
+            "ciphertexts": 1,
+            "level": 10
+          },
+          {
+            "source": "__placement_7",
+            "target": "add_z_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "add_z_attn",
+            "target": "mul_z_sq_attn",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "add_z_attn",
+            "target": "__placement_8",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "__placement_8",
+            "target": "mul_z_gamma_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "mul_z_sq_attn",
+            "target": "sum_y_attn",
+            "ciphertexts": 8,
+            "level": 8
+          },
+          {
+            "source": "mul_z_gamma_attn",
+            "target": "mul_X_out_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "sum_y_attn",
+            "target": "mul_var_attn",
+            "ciphertexts": 1,
+            "level": 8
+          },
+          {
+            "source": "mul_var_attn",
+            "target": "invsqrt_var_attn",
+            "ciphertexts": 1,
+            "level": 7
+          },
+          {
+            "source": "invsqrt_var_attn",
+            "target": "mask_lam_attn",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "mask_lam_attn",
+            "target": "mul_X_out_attn",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "mul_X_out_attn",
+            "target": "X_out_attn",
+            "ciphertexts": 8,
+            "level": 0
+          }
+        ]
+      },
+      "8": {
+        "official": {
+          "b1_ciphertexts": 9,
+          "b2_pairs": 8,
+          "depth": 62,
+          "budget": 238,
+          "utilization": 0.2605042,
+          "bootstrap_ms": 19706.39,
+          "original_operator_ms": 33851.7818,
+          "total_ms": 53558.1718
+        },
+        "found": {
+          "b1_ciphertexts": 7,
+          "b2_pairs": 8,
+          "depth": 62,
+          "budget": 210,
+          "utilization": 0.2952381,
+          "bootstrap_ms": 17626.09,
+          "original_operator_ms": 35916.8988,
+          "total_ms": 53542.9888
+        },
+        "official_minus_found": {
+          "bootstrap_ms": 2080.3,
+          "original_operator_ms": -2065.117,
+          "total_ms": 15.183
+        },
+        "insertions": [
+          {
+            "node": "__placement_1",
+            "operator": "Bootstrap2",
+            "level_in": 1,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_2",
+            "operator": "Bootstrap1",
+            "level_in": 4,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_3",
+            "operator": "Bootstrap1",
+            "level_in": 2,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_4",
+            "operator": "Bootstrap1",
+            "level_in": 0,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_5",
+            "operator": "Bootstrap1",
+            "level_in": 0,
+            "level_out": 14
+          },
+          {
+            "node": "__placement_6",
+            "operator": "Bootstrap2",
+            "level_in": 1,
+            "level_out": 13
+          },
+          {
+            "node": "__placement_7",
+            "operator": "Modswitch",
+            "level_in": 10,
+            "level_out": 9
+          },
+          {
+            "node": "__placement_8",
+            "operator": "Modswitch",
+            "level_in": 9,
+            "level_out": 2
+          }
+        ],
+        "edges": [
+          {
+            "source": "X_in_attn",
+            "target": "Conj_back_X_attn",
+            "ciphertexts": 4,
+            "level": 8
+          },
+          {
+            "source": "X_in_attn",
+            "target": "V_Wv_attn",
+            "ciphertexts": 4,
+            "level": 8
+          },
+          {
+            "source": "X_in_attn",
+            "target": "Q_Wq_attn",
+            "ciphertexts": 4,
+            "level": 8
+          },
+          {
+            "source": "X_in_attn",
+            "target": "K_Wk_attn",
+            "ciphertexts": 4,
+            "level": 8
+          },
+          {
+            "source": "Conj_back_X_attn",
+            "target": "X_div2_attn",
+            "ciphertexts": 8,
+            "level": 8
+          },
+          {
+            "source": "V_Wv_attn",
+            "target": "Conj_V_attn",
+            "ciphertexts": 4,
+            "level": 6
+          },
+          {
+            "source": "Q_Wq_attn",
+            "target": "QK_mul_attn",
+            "ciphertexts": 4,
+            "level": 6
+          },
+          {
+            "source": "K_Wk_attn",
+            "target": "QK_mul_attn",
+            "ciphertexts": 4,
+            "level": 6
+          },
+          {
+            "source": "X_div2_attn",
+            "target": "add_out_attn",
+            "ciphertexts": 8,
+            "level": 7
+          },
+          {
+            "source": "Conj_V_attn",
+            "target": "SV_mul_attn",
+            "ciphertexts": 2,
+            "level": 6
+          },
+          {
+            "source": "QK_mul_attn",
+            "target": "qk_div2_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "qk_div2_attn",
+            "target": "__placement_1",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "__placement_1",
+            "target": "qk_affine_attn",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "qk_affine_attn",
+            "target": "exp_y_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "exp_y_attn",
+            "target": "mask_y_attn",
+            "ciphertexts": 8,
+            "level": 7
+          },
+          {
+            "source": "mask_y_attn",
+            "target": "iter1_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "mask_y_attn",
+            "target": "iter1_ylam_attn",
+            "ciphertexts": 8,
+            "level": 6
+          },
+          {
+            "source": "iter1_y_sq_attn",
+            "target": "iter1_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 5
+          },
+          {
+            "source": "iter1_sum_s_attn",
+            "target": "iter1_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 5
+          },
+          {
+            "source": "iter1_affine_s_attn",
+            "target": "__placement_2",
+            "ciphertexts": 1,
+            "level": 4
+          },
+          {
+            "source": "__placement_2",
+            "target": "iter1_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter1_invsqrt_attn",
+            "target": "iter1_ylam_attn",
+            "ciphertexts": 1,
+            "level": 6
+          },
+          {
+            "source": "iter1_ylam_attn",
+            "target": "iter1_y_sq2_attn",
+            "ciphertexts": 8,
+            "level": 5
+          },
+          {
+            "source": "iter1_y_sq2_attn",
+            "target": "iter2_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 4
+          },
+          {
+            "source": "iter1_y_sq2_attn",
+            "target": "iter2_ylam_attn",
+            "ciphertexts": 8,
+            "level": 4
+          },
+          {
+            "source": "iter2_y_sq_attn",
+            "target": "iter2_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 3
+          },
+          {
+            "source": "iter2_sum_s_attn",
+            "target": "iter2_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 3
+          },
+          {
+            "source": "iter2_affine_s_attn",
+            "target": "__placement_3",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "__placement_3",
+            "target": "iter2_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter2_invsqrt_attn",
+            "target": "iter2_ylam_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "iter2_ylam_attn",
+            "target": "iter2_y_sq2_attn",
+            "ciphertexts": 8,
+            "level": 3
+          },
+          {
+            "source": "iter2_y_sq2_attn",
+            "target": "iter3_y_sq_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "iter2_y_sq2_attn",
+            "target": "iter3_ylam_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "iter3_y_sq_attn",
+            "target": "iter3_sum_s_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "iter3_sum_s_attn",
+            "target": "iter3_affine_s_attn",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "iter3_affine_s_attn",
+            "target": "__placement_4",
+            "ciphertexts": 1,
+            "level": 0
+          },
+          {
+            "source": "__placement_4",
+            "target": "iter3_invsqrt_attn",
+            "ciphertexts": 1,
+            "level": 14
+          },
+          {
+            "source": "iter3_invsqrt_attn",
+            "target": "iter3_ylam_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "iter3_ylam_attn",
+            "target": "iter3_S_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "iter3_S_attn",
+            "target": "conj_S_attn",
+            "ciphertexts": 8,
+            "level": 0
+          },
+          {
+            "source": "conj_S_attn",
+            "target": "__placement_5",
+            "ciphertexts": 4,
+            "level": 0
+          },
+          {
+            "source": "__placement_5",
+            "target": "S_mask_attn",
+            "ciphertexts": 4,
+            "level": 14
+          },
+          {
+            "source": "S_mask_attn",
+            "target": "conj_back_S_attn",
+            "ciphertexts": 64,
+            "level": 13
+          },
+          {
+            "source": "conj_back_S_attn",
+            "target": "SV_mul_attn",
+            "ciphertexts": 128,
+            "level": 13
+          },
+          {
+            "source": "SV_mul_attn",
+            "target": "rotate_SV_attn",
+            "ciphertexts": 2,
+            "level": 4
+          },
+          {
+            "source": "rotate_SV_attn",
+            "target": "x_SV_Wo_attn",
+            "ciphertexts": 32,
+            "level": 4
+          },
+          {
+            "source": "x_SV_Wo_attn",
+            "target": "x_mask_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "x_mask_attn",
+            "target": "add_out_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "add_out_attn",
+            "target": "__placement_6",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "__placement_6",
+            "target": "x_mask2_attn",
+            "ciphertexts": 8,
+            "level": 13
+          },
+          {
+            "source": "x_mask2_attn",
+            "target": "sum_mu_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "x_mask2_attn",
+            "target": "add_z_attn",
+            "ciphertexts": 8,
+            "level": 12
+          },
+          {
+            "source": "sum_mu_attn",
+            "target": "mask_mu_attn",
+            "ciphertexts": 1,
+            "level": 12
+          },
+          {
+            "source": "mask_mu_attn",
+            "target": "div_768_attn",
+            "ciphertexts": 1,
+            "level": 11
+          },
+          {
+            "source": "div_768_attn",
+            "target": "__placement_7",
+            "ciphertexts": 1,
+            "level": 10
+          },
+          {
+            "source": "__placement_7",
+            "target": "add_z_attn",
+            "ciphertexts": 1,
+            "level": 9
+          },
+          {
+            "source": "add_z_attn",
+            "target": "mul_z_sq_attn",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "add_z_attn",
+            "target": "__placement_8",
+            "ciphertexts": 8,
+            "level": 9
+          },
+          {
+            "source": "__placement_8",
+            "target": "mul_z_gamma_attn",
+            "ciphertexts": 8,
+            "level": 2
+          },
+          {
+            "source": "mul_z_sq_attn",
+            "target": "sum_y_attn",
+            "ciphertexts": 8,
+            "level": 8
+          },
+          {
+            "source": "mul_z_gamma_attn",
+            "target": "mul_X_out_attn",
+            "ciphertexts": 8,
+            "level": 1
+          },
+          {
+            "source": "sum_y_attn",
+            "target": "mul_var_attn",
+            "ciphertexts": 1,
+            "level": 8
+          },
+          {
+            "source": "mul_var_attn",
+            "target": "invsqrt_var_attn",
+            "ciphertexts": 1,
+            "level": 7
+          },
+          {
+            "source": "invsqrt_var_attn",
+            "target": "mask_lam_attn",
+            "ciphertexts": 1,
+            "level": 2
+          },
+          {
+            "source": "mask_lam_attn",
+            "target": "mul_X_out_attn",
+            "ciphertexts": 1,
+            "level": 1
+          },
+          {
+            "source": "mul_X_out_attn",
+            "target": "X_out_attn",
+            "ciphertexts": 8,
+            "level": 0
+          }
+        ]
+      }
+    },
+    "level6_official_to_found_operator_changes": [
+      {
+        "node": "Conj_back_X_attn",
+        "op": "Conjugate back",
+        "input_before": 14,
+        "input_after": 6,
+        "after_minus_before_ms": -4.8
+      },
+      {
+        "node": "X_div2_attn",
+        "op": "Mul",
+        "input_before": 14,
+        "input_after": 6,
+        "after_minus_before_ms": -0.5304
+      },
+      {
+        "node": "iter3_y_sq_attn",
+        "op": "Mul",
+        "input_before": 13,
+        "input_after": 1,
+        "after_minus_before_ms": -0.7956
+      },
+      {
+        "node": "iter3_affine_s_attn",
+        "op": "Mul",
+        "input_before": 12,
+        "input_after": 14,
+        "after_minus_before_ms": 0.1326
+      },
+      {
+        "node": "iter3_invsqrt_attn",
+        "op": "PolyEval2",
+        "input_before": 11,
+        "input_after": 13,
+        "after_minus_before_ms": 291.18
+      },
+      {
+        "node": "iter3_ylam_attn",
+        "op": "Mul",
+        "input_before": 6,
+        "input_after": 1,
+        "after_minus_before_ms": -0.3315
+      },
+      {
+        "node": "iter3_S_attn",
+        "op": "Mul",
+        "input_before": 5,
+        "input_after": 13,
+        "after_minus_before_ms": 0.5304
+      },
+      {
+        "node": "conj_S_attn",
+        "op": "Conjugate",
+        "input_before": 4,
+        "input_after": 12,
+        "after_minus_before_ms": 1.28
+      },
+      {
+        "node": "S_mask_attn",
+        "op": "Mul",
+        "input_before": 4,
+        "input_after": 12,
+        "after_minus_before_ms": 0.5304
+      },
+      {
+        "node": "conj_back_S_attn",
+        "op": "Conjugate back",
+        "input_before": 3,
+        "input_after": 11,
+        "after_minus_before_ms": 4.8
+      },
+      {
+        "node": "SV_mul_attn",
+        "op": "CCMM2",
+        "input_before": 3,
+        "input_after": 4,
+        "after_minus_before_ms": 98.67
+      },
+      {
+        "node": "x_SV_Wo_attn",
+        "op": "PCMM2",
+        "input_before": 14,
+        "input_after": 2,
+        "after_minus_before_ms": -1255.68
+      },
+      {
+        "node": "x_mask_attn",
+        "op": "Mul",
+        "input_before": 12,
+        "input_after": 13,
+        "after_minus_before_ms": 0.0663
+      },
+      {
+        "node": "add_out_attn",
+        "op": "Add",
+        "input_before": 11,
+        "input_after": 5,
+        "after_minus_before_ms": -0.0204
+      },
+      {
+        "node": "x_mask2_attn",
+        "op": "Mul",
+        "input_before": 11,
+        "input_after": 5,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "mask_mu_attn",
+        "op": "Mul",
+        "input_before": 10,
+        "input_after": 4,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "div_768_attn",
+        "op": "Mul",
+        "input_before": 9,
+        "input_after": 3,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "add_z_attn",
+        "op": "Add",
+        "input_before": 8,
+        "input_after": 2,
+        "after_minus_before_ms": -0.0204
+      },
+      {
+        "node": "mul_z_sq_attn",
+        "op": "Mul",
+        "input_before": 8,
+        "input_after": 2,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "mul_var_attn",
+        "op": "Mul",
+        "input_before": 7,
+        "input_after": 1,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "invsqrt_var_attn",
+        "op": "PolyEval2",
+        "input_before": 14,
+        "input_after": 7,
+        "after_minus_before_ms": -1019.13
+      },
+      {
+        "node": "mask_lam_attn",
+        "op": "Mul",
+        "input_before": 9,
+        "input_after": 2,
+        "after_minus_before_ms": -0.4641
+      },
+      {
+        "node": "mul_z_gamma_attn",
+        "op": "Mul",
+        "input_before": 8,
+        "input_after": 2,
+        "after_minus_before_ms": -0.3978
+      },
+      {
+        "node": "mul_X_out_attn",
+        "op": "Mul",
+        "input_before": 7,
+        "input_after": 1,
+        "after_minus_before_ms": -0.3978
+      }
+    ],
+    "level7_placement_at_8": {
+      "feasible": true,
+      "same_as_stored_level8": true,
+      "level8_minus_level7_ms": 1832.4523,
+      "qkv_projections_increase_ms": 1098.6,
+      "operator_changes": [
+        {
+          "node": "Conj_back_X_attn",
+          "op": "Conjugate back",
+          "input_before": 7,
+          "input_after": 8,
+          "after_minus_before_ms": 0.6
+        },
+        {
+          "node": "X_div2_attn",
+          "op": "Mul",
+          "input_before": 7,
+          "input_after": 8,
+          "after_minus_before_ms": 0.0663
+        },
+        {
+          "node": "V_Wv_attn",
+          "op": "PCMM1",
+          "input_before": 7,
+          "input_after": 8,
+          "after_minus_before_ms": 366.2
+        },
+        {
+          "node": "Conj_V_attn",
+          "op": "Conjugate",
+          "input_before": 5,
+          "input_after": 6,
+          "after_minus_before_ms": 0.16
+        },
+        {
+          "node": "Q_Wq_attn",
+          "op": "PCMM1",
+          "input_before": 7,
+          "input_after": 8,
+          "after_minus_before_ms": 366.2
+        },
+        {
+          "node": "K_Wk_attn",
+          "op": "PCMM1",
+          "input_before": 7,
+          "input_after": 8,
+          "after_minus_before_ms": 366.2
+        },
+        {
+          "node": "QK_mul_attn",
+          "op": "CCMM1",
+          "input_before": 5,
+          "input_after": 6,
+          "after_minus_before_ms": 529.58
+        },
+        {
+          "node": "qk_div2_attn",
+          "op": "Mul",
+          "input_before": 1,
+          "input_after": 2,
+          "after_minus_before_ms": 0.0663
+        },
+        {
+          "node": "SV_mul_attn",
+          "op": "CCMM2",
+          "input_before": 5,
+          "input_after": 6,
+          "after_minus_before_ms": 98.67
+        },
+        {
+          "node": "x_SV_Wo_attn",
+          "op": "PCMM2",
+          "input_before": 3,
+          "input_after": 4,
+          "after_minus_before_ms": 104.64
+        },
+        {
+          "node": "x_mask_attn",
+          "op": "Mul",
+          "input_before": 1,
+          "input_after": 2,
+          "after_minus_before_ms": 0.0663
+        },
+        {
+          "node": "add_out_attn",
+          "op": "Add",
+          "input_before": 0,
+          "input_after": 1,
+          "after_minus_before_ms": 0.0034
+        }
+      ]
+    }
+  }
+}

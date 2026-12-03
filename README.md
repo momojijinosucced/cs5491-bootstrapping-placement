@@ -8,18 +8,22 @@ solves the course's placement task: for the supplied MLP and Attention blocks an
 level 0–14, insert Bootstrap1, Bootstrap2 and Modswitch operations on the DAG edges so that
 every operator has enough levels while the estimated inference latency is as low as possible.
 
-The work has two phases, both fully reproducible here:
+The project compares two search methods.
 
 - **Milestone** — reproduce the course baselines and improve the official MLP placement with
   a single-edge local search (all 15 input levels, 3.6–18.4% saved).
 - **Final** — a branch-and-bound solver with a certified, admissible lower bound. It beats the
   milestone local search at all 15 MLP levels (best 21,911.66 ms at level 14) and improves
   three Attention levels (best 51,642.57 ms at level 6). Whenever a time or node budget stops
-  the search, the result carries a certified global lower bound and an honest optimality gap;
-  a placement is called *proven optimal* only when the search actually exhausts the space.
+  the search, the result carries a certified global lower bound and an optimality gap.
+  The solver certifies a placement as optimal when it can rule out every cheaper placement.
 
-All numbers in the final report are produced by the commands below on a laptop CPU
-(Ryzen 7 8845H, Python 3.11.3). No LLM and no GPU are involved.
+The reported latencies are estimates from the course cost model. The original search ran on a
+Ryzen 7 8845H CPU with Python 3.11.3. Tag [`final-report-v2`](https://github.com/momojijinosucced/cs5491-bootstrapping-placement/tree/final-report-v2) contains the five-page report,
+its separate references page and the code for the reported analysis. Download the
+[final PDF](reports/CS5491_Project_Final.pdf) or the [editable Word report](reports/CS5491_Project_Final.docx).
+The original experiments and four-page report generator are archived at
+[tag `final`](https://github.com/momojijinosucced/cs5491-bootstrapping-placement/tree/c961c3e5cbc2b12f357ed136bb063b1cd7f74f9b).
 
 ## Repository layout
 
@@ -29,6 +33,7 @@ All numbers in the final report are produced by the commands below on a laptop C
   figure/report builders.
 - `tests/` — 19 regression tests.
 - `results/` — experiment artifacts (CSV/JSON/PNG) that the report builders read.
+- `reports/` — Word and PDF copies of the final report.
 - `README.md`, `requirements.txt` — this file and the dependency pin.
 
 ## Setup
@@ -47,15 +52,52 @@ Activate the environment: run `./.venv/Scripts/Activate.ps1` in Windows PowerShe
 python -m pip install -r requirements.txt
 ```
 
-Everything runs on a CPU and uses the course's `dag_builder.py` for the graphs, the official
-placements and the latency model. That file is course material and is therefore **not**
-committed to this repository: after cloning, download `dag_builder.py` from Canvas under
-Files → Project → Automated Bootstrapping Placement and put it in the repository root, next
-to `main.py`. The test suite passes without it (the branch-and-bound tests score with
-`tests/fake_dag_builder.py`, a synthetic double) except `tests/test_milestone.py`, which
-skips itself.
+The public [results directory](results/) contains the search records and saved placements.
+To re-score placements or repeat the experiments, obtain the course's `dag_builder.py` from
+Canvas under Files → Project → Automated Bootstrapping Placement and put it beside
+`main.py`. Canvas supplies this file separately. It defines the graphs, official placements
+and reference latency model. With it, all 19 solver regression tests run. Without it, nine
+synthetic-graph tests run and the ten course-dependent tests are skipped.
 
-## Reproduce the final results (report Tables 1–3 and Figure 1)
+## Regenerate the report figures from a public checkout
+
+After installing the Python dependency, run the following command from the repository root.
+It reads the archived [30-case CSV](results/bnb_search.csv) and the
+[scored graph records](results/report_analysis.json) and writes three PNG files in a few
+seconds. This step works without Canvas access.
+
+```sh
+python main.py report-figures --results results --out results/figures
+```
+
+For the report's Times New Roman typeface, pass `--fonts DIR` if the fonts are outside the
+system font directory. The public results also contain the records for all four tables.
+
+With the course's `dag_builder.py` beside `main.py`, these commands run the solver tests
+and independently re-score the 30 saved placements and their official baselines. The JSON
+includes the MLP level-13 feasibility check, per-operator Attention costs and scored edges.
+These checks take a few seconds.
+
+```sh
+python main.py test
+python main.py report-analysis --results results --output results/report_analysis.json
+```
+
+| Report exhibit | Evidence to inspect |
+| --- | --- |
+| Table 1. Search budget | For MLP level 6 and Attention level 9, compare `budget_*_t10.csv` and `budget_*_t300.csv` with the 60 s rows in `bnb_search.csv`. |
+| Table 2. All levels | `bnb_search.csv` gives latency, bootstrap counts, depth, budget and utilization for both blocks at levels 0–14. |
+| Table 3. MLP placements | `baselines.csv`, `mlp_search.csv` and `bnb_search.csv` give official, local-search and two-pass results at levels 6 and 14. |
+| Table 4. Attention cost breakdown | Re-score `bnb_search.json` and the official graph to separate bootstrap and original-operator costs. At level 6 these savings are 28.23 ms and 1,887.37 ms. |
+| Figure 1. Latency savings | `latency_savings.png` compares all 30 cases with their official baselines. |
+| Figure 2. MLP placement | `mlp_placements.png` shows the full graph and the entrance B1 that differs between levels 6 and 14. |
+| Figure 3. Attention subgraph | `attention_detail.png` shows how the inputs to the Q, K and V projections and the query–key product change between levels 7 and 8. |
+
+## Repeat the two-pass search and budget experiment
+
+The commands below write new experiment records under `results/`. Use a fresh checkout to
+keep the archived records for comparison. The shell examples use a backslash for line
+continuation. In PowerShell, enter each command on one line.
 
 ```sh
 # 1. Regression tests: 19 tests, about 2 s.
@@ -75,7 +117,7 @@ python main.py bnb --block both --levels 0-14 --time-budget 60 --node-budget 200
 python main.py bnb --block both --levels 0-14 --time-budget 60 --node-budget 200000 \
     --seed-pool results/bnb_pass1.json --output results/bnb_search.csv
 
-# 5. Budget sensitivity (report Table 3): two cases at 10 s and 300 s, about 12 minutes.
+# 5. Budget sensitivity (report Table 1): two cases at 10 s and 300 s, about 12 minutes.
 #    Each run re-seeds from the pass-2 placements. Writes results/budget_*.csv.
 python main.py bnb --block MLP --levels 6 --time-budget 10 \
     --seed-pool results/bnb_search.json --output results/budget_mlp6_t10.csv
@@ -86,24 +128,13 @@ python main.py bnb --block Attention --levels 9 --time-budget 10 \
 python main.py bnb --block Attention --levels 9 --time-budget 300 --node-budget 200000 \
     --seed-pool results/bnb_search.json --output results/budget_attn9_t300.csv
 
-# 6. Placement diagrams (report uses the overview figure; these are the annotated DAGs):
-#    about 5 s. Writes results/figures/*.png.
+# 6. Optional full placement diagrams for individual cases, about 5 s.
 python main.py figures --results results --out results/figures \
     --cases MLP:6 MLP:14 Attention:6 Attention:7
-
-# 7. The four-page final report PDF (also renders results/figures/report_overview.png):
-#    about 5 s. Requires reportlab (below).
-python main.py report-final --out CS5491_Project_Final.pdf
 ```
 
-Install the optional PDF dependency first if needed:
-
-```sh
-python -m pip install reportlab==4.4.9
-```
-
-Expected outputs of steps 3–5 (estimated inference latency, course model; solver time is
-reported separately in the CSVs):
+After the sweep, rerun `report-analysis` and `report-figures` above to use the new placements.
+The original experiment produced the values below. The CSVs record solver wall time separately.
 
 | Case | Official (ms) | Branch-and-bound (ms) | B1/B2 | Certified LB (ms) | Gap |
 | --- | ---: | ---: | :---: | ---: | ---: |
@@ -113,10 +144,9 @@ reported separately in the CSVs):
 | Attention L=6 | 53,558.17 | 51,642.57 | 4/12 | 20,357.33 | 60.6% |
 | Attention L=9 | 53,558.17 | 53,558.17 (tie) | 9/8 | 20,357.33 | 62.0% |
 
-The complete 30-row table is `results/bnb_search.csv`; the full tables, findings, and the
-budget-sensitivity analysis are in the final report. Runs are deterministic except for
-wall-clock cutoffs, which can shift a row by a fraction of a millisecond across machines; the
-tie-or-improve relationship against the baselines is stable.
+The complete 30-row record is [bnb_search.csv](results/bnb_search.csv). A fresh search may
+visit different numbers of nodes before the wall-clock cutoff and may return a different
+incumbent or bound. The archived placements give fixed inputs for re-scoring the reported values.
 
 ## Reproduce the milestone
 
@@ -147,24 +177,32 @@ Milestone check numbers: local search beats the official placement at all 15 MLP
 (3.63–3.64% for levels 0–13, 18.42% at level 14 where the first bootstrap can be removed);
 the Attention baseline is 53,558.17 ms at every level.
 
-## Rebuild the report PDFs
+## Export the reports
 
 ```sh
-python main.py report-milestone --out CS5491_Project_Milestone.pdf   # milestone, 2 pages
-python main.py report-final --out CS5491_Project_Final.pdf           # final, 4 pages + refs
+python main.py report-final --out CS5491_Project_Final.pdf
 ```
 
-Use `--authors "Name 1, Name 2, and Name 3"` on `report-milestone` to include the group author
-line (the final builder defaults to the group's names). On Windows both builders use Times New
-Roman from the system font directory; on another platform, supply `--fonts` with the directory
-containing the Times New Roman files (`times.ttf`, `timesbd.ttf`, `timesi.ttf`, `timesbi.ttf`).
-The final builder reads its table values from `results/` (`bnb_search.csv`, `mlp_search.csv`,
-`budget_*.csv`), so the PDF always matches the artifacts.
+The default source is `reports/CS5491_Project_Final.docx`. Supply `--source PATH` to export an
+edited copy. Export requires an installed copy of Word or WPS on Windows, or LibreOffice.
+The final Word document contains three embedded figures, four tables and a separate
+references page. If you repeat the experiments
+with different results, update the tables and replace the corresponding images in your Word
+document before exporting it.
+
+To rebuild the two-page milestone PDF from its benchmark records, install ReportLab and run
+the separate milestone command. It accepts `--authors` and an optional `--fonts` directory
+containing the Times New Roman font files.
+
+```sh
+python -m pip install reportlab==4.4.9
+python main.py report-milestone --out CS5491_Project_Milestone.pdf
+```
 
 ## Code map
 
-- `main.py`: Single entry point. Forwards `test`, `benchmark`, `bnb`, `figures`,
-  `report-milestone`, and `report-final` to the modules below.
+- `main.py`: Single entry point for the tests, benchmarks, search, re-scoring, figures and
+  report commands. Use `python main.py --help` to list them.
 - `src/placement.py`: Represents and validates edge insertion chains and compiles them into a
   graph for evaluation. `candidate_chains` and `decision_edges` define the search domain and
   branching order shared by every solver.
@@ -181,9 +219,10 @@ The final builder reads its table values from `results/` (`bnb_search.csv`, `mlp
   Seeds: official placement, milestone local search (MLP), and any earlier run's placements
   via `--seed-pool` (cross-level multi-start). Writes one CSV row per case plus JSON details.
 - `src/make_figures.py`: Renders annotated placement diagrams for selected result rows.
+- `src/report_analysis.py`: Validates stored placements against the scorer and derives the report's case studies.
+- `src/report_figures.py` and `src/report_diagrams.py`: Plot Figures 1–3 from the archived scores.
+- `src/export_final_report.py`: Exports the editable final manuscript using a local office renderer.
 - `src/build_report.py`: Builds the two-page milestone report PDF from the benchmark outputs.
-- `src/build_final_report.py`: Builds the four-page final report PDF from the branch-and-bound
-  outputs, including the overview figure.
 - `tests/`: 19 regression tests. `tests/test_bnb.py` cross-checks the solver and its bound
   against exhaustive enumeration on small graphs (runs without the course file, scored by
   `tests/fake_dag_builder.py`); `tests/test_real_bound.py` repeats the leaf-exactness and
